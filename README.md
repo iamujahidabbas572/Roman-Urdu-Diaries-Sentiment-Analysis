@@ -1,28 +1,40 @@
-# Roman Urdu Diary Sentiment Analysis
+# Roman Urdu Diaries Sentiment Analysis
+
+This repository contains Assignment 3 for the NLP course, focusing on sentiment classification and temporal sentiment analysis of daily diary entries written in Roman Urdu.
 
 ## Overview
-This repository contains a machine learning pipeline for performing sentiment classification and temporal analysis on personal diary entries written in Roman Urdu. The project demonstrates an end-to-end natural language processing (NLP) workflow, from text preprocessing and custom embedding generation to classification and trend visualization.
+The goal of this assignment is to process unstructured diary entries (provided as text files) and build a pipeline to analyze their sentiment over time. The project incorporates several core natural language processing techniques, including data preprocessing, heuristic-based labeling, custom word embeddings, and machine learning classification.
 
 ## Features
-- **Heuristic-based Semi-Supervised Labeling**: Automatically assigns `positive`, `negative`, or `neutral` sentiment labels to unlabeled diary entries based on a simulated rule-based approach using specific Roman Urdu keywords.
-- **Text Preprocessing & Tokenization**: Cleans the text and tokenizes the Roman Urdu entries using NLTK.
-- **Word2Vec Embeddings**: Trains a custom Word2Vec model on the diary tokens to capture semantic meaning and generates dense feature vectors for each entry.
-- **Logistic Regression Classifier**: Uses the trained feature vectors to classify the sentiment of the diary entries.
-- **Temporal Trend Visualization**: Plots the sentiment trend over time (based on chronological order) to analyze variations in mood.
+* **Data Ingestion**: Programmatic loading of multiple `.txt` files containing Roman Urdu text.
+* **Semi-supervised Labeling**: Uses keyword heuristics (e.g., 'acha', 'khushi', 'bura', 'thak') to automatically label unstructured entries as `positive`, `negative`, or `neutral`.
+* **Text Preprocessing**: Tokenization and text cleaning using NLTK and Regex.
+* **Word Embeddings**: Training a custom **Word2Vec** model from scratch on the tokenized diaries to generate feature vectors for machine learning.
+* **Sentiment Classification**: Supervised training using **Logistic Regression** to classify diary entries based on the aggregated Word2Vec embeddings.
+* **Temporal Trend Visualization**: Generates a timeline plot tracking the user's emotional state (sentiment trends) over chronological "fake dates" or entry IDs.
 
-## Project Structure
-- `A3_semantic_Analysis.ipynb`: The main Jupyter Notebook containing the full NLP pipeline, including data loading, preprocessing, Word2Vec training, model building, and visualization.
-- `train_data/`: Contains the training dataset consisting of personal diary entries in `.txt` format.
-- `test_data/`: Contains the testing dataset.
+## File Structure
+- `A3_semantic_Analysis.ipynb`: The main Jupyter Notebook containing the end-to-end pipeline (Data Loading, Preprocessing, Word2Vec Training, Classification, and Visualization).
+- `train_data/`: Directory containing Roman Urdu diary `.txt` files (e.g., 100_Day11.txt, etc.) used to build and train the models.
+- `test_data/`: Directory containing further diary `.txt` files for evaluation purposes.
 
-## Setup and Usage
-1. Clone this repository.
-2. Ensure you have the required Python libraries installed:
-   ```bash
-   pip install pandas numpy matplotlib scikit-learn gensim nltk tqdm
-   ```
-3. Open `A3_semantic_Analysis.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab.
-4. Run the notebook cells sequentially to process the text data, train the embeddings and classification model, and output the classification report and sentiment trend visualization.
+## Requirements
+To run the notebook locally, you need Python 3 installed along with the following libraries:
+- `numpy`
+- `pandas`
+- `matplotlib`
+- `scikit-learn`
+- `gensim`
+- `nltk`
+- `tqdm`
 
-## Data
-The dataset included in the `train_data` and `test_data` directories contains multiple text files, where each file represents a personal diary entry written in Roman Urdu.
+You can install these dependencies using:
+```bash
+pip install numpy pandas matplotlib scikit-learn gensim nltk tqdm
+```
+
+## How to Run
+1. Clone the repository to your local machine.
+2. Ensure you have the required datasets in the `train_data/` and `test_data/` folders within the same directory.
+3. If running locally, you may need to modify the folder paths in the Jupyter Notebook (e.g., changing `diary_folder = '/content/drive/My Drive/dl dataset/train_data'` to `'./train_data'`).
+4. Execute the cells in `A3_semantic_Analysis.ipynb` chronologically.
